@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الطالب 4 | مقارنة خوادم 2010 والخوادم الحديثة</title>
+  <link rel="stylesheet" href="student4.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="../index.html" class="logo">بين كفاءة المعالجات والطلب المتزايد</a>
+      <nav>
+        <a href="../index.html">الرئيسية</a>
+        <a href="../student1/student1.html">الطالب 1</a>
+        <a href="../student2/student2.html">الطالب 2</a>
+        <a href="../student3/student3.html">الطالب 3</a>
+        <a href="student4.html" class="active">الطالب 4</a>
+        <a href="../student5/student5.html">الطالب 5</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">الطالب 4 — مقارنة الأداء مقابل الطاقة</span>
+      <h1>مقارنة كمية ونوعية بين خوادم 2010 والخوادم الحديثة</h1>
+      <p>
+        تحليل الفارق الجوهري في دقة التصنيع، وكثافة الأنوية، واستهلاك الطاقة في وضع الخمول والحمل الكامل بين جيلين من الخوادم.
+      </p>
+    </section>
+
+    <section class="section-box">
+      <h2>جدول المقارنة الكمية والنوعية (الأداء مقابل الطاقة)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>معيار المقارنة</th>
+              <th>خوادم 2010 (مثل Xeon 5600)</th>
+              <th>الخوادم الحديثة (مثل EPYC / Xeon الحديثة)</th>
+              <th>الأثر على الأداء والطاقة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>دقة التصنيع</strong></td>
+              <td>32 – 45 نانومتر</td>
+              <td>3 – 5 نانومتر</td>
+              <td>تقليص كبير في الطاقة المستهلكة لكل عملية حسابية.</td>
+            </tr>
+            <tr>
+              <td><strong>عدد الأنوية لكل معالج</strong></td>
+              <td>4 – 8 أنوية</td>
+              <td>64 – 192 نواة</td>
+              <td>خادم حديث واحد يحل محل 10 إلى 15 خادماً من جيل 2010.</td>
+            </tr>
+            <tr>
+              <td><strong>القدرة الحرارية (TDP)</strong></td>
+              <td>80 – 130 واط</td>
+              <td>250 – 500 واط</td>
+              <td>استهلاك أعلى للوحدة، لكن بإنتاجية تفوقه بعشرات الأضعاف.</td>
+            </tr>
+            <tr>
+              <td><strong>الأداء لكل واط</strong></td>
+              <td>معيار أساسي (1x)</td>
+              <td>أعلى بمقدار 15x – 25x</td>
+              <td>قفزة هائلة في كفاءة الطاقة الكهربائية لكل مهمة.</td>
+            </tr>
+            <tr>
+              <td><strong>استهلاك وضع الخمول</strong></td>
+              <td>50% – 60% من أقصى طاقة</td>
+              <td>10% – 20% عبر الإدارة الذكية</td>
+              <td>تقليص كبير للهدر الكهربائي خارج أوقات الذروة.</td>
+            </tr>
+            <tr>
+              <td><strong>التخزين والذاكرة</strong></td>
+              <td>أقراص HDD وذاكرة DDR3</td>
+              <td>وحدات NVMe SSD وذاكرة DDR5</td>
+              <td>سرعة أعلى واستهلاك طاقة وحرارة أقل لكل جيجابايت.</td>
+            </tr>
+            <tr>
+              <td><strong>كفاءة التبريد (PUE)</strong></td>
+              <td>1.8 – 2.0 (تبريد هوائي تقليدي)</td>
+              <td>1.1 – 1.2 (تبريد ذكي وسائلي)</td>
+              <td>خفض الكهرباء المهدرة على التبريد بأكثر من 50%.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-box">
+      <h2>مؤشرات بصرية للكفاءة</h2>
+      <div class="bars-grid">
+        <div class="bar-card">
+          <h3>الأداء لكل واط (قيمة نسبية)</h3>
+          <div class="bar-row">
+            <div class="bar-label"><span>خوادم 2010</span><strong>1x</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-old" style="width: 6%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>الخوادم الحديثة</span><strong>20x</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-new" style="width: 100%;"></div></div>
+          </div>
+        </div>
+
+        <div class="bar-card">
+          <h3>الطاقة المهدرة في وضع الخمول</h3>
+          <div class="bar-row">
+            <div class="bar-label"><span>خوادم 2010</span><strong>55%</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-old" style="width: 55%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>الخوادم الحديثة</span><strong>15%</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-new" style="width: 15%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-nav">
+      <a href="../student3/student3.html" class="btn btn-secondary">&rarr; السابق: الطالب 3</a>
+      <a href="../student5/student5.html" class="btn">التالي: الطالب 5 &larr;</a>
+    </div>
+  </main>
+
+  <footer>الطالب 4 — مشروع قانون مور وطاقة الخوادم</footer>
+</body>
+</html>

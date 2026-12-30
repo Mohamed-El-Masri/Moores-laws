@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الطالب 2 | التحديات الفيزيائية وتضاعف الترانزستورات</title>
+  <link rel="stylesheet" href="student2.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="../index.html" class="logo">بين كفاءة المعالجات والطلب المتزايد</a>
+      <nav>
+        <a href="../index.html">الرئيسية</a>
+        <a href="../student1/student1.html">الطالب 1</a>
+        <a href="student2.html" class="active">الطالب 2</a>
+        <a href="../student3/student3.html">الطالب 3</a>
+        <a href="../student4/student4.html">الطالب 4</a>
+        <a href="../student5/student5.html">الطالب 5</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">الطالب 2 — التحديات الفيزيائية</span>
+      <h1>التحديات الفيزيائية (الحرارة، تيارات التسرب) التي تهدد استمرار قانون مور</h1>
+      <p>
+        كلما اقتربت أبعاد الترانزستور من حجم بضع ذرات فقط، ظهرت عقبات فيزيائية تحدّ من خفض الطاقة وتهدد وتيرة التضاعف التاريخية.
+      </p>
+    </section>
+
+    <section class="chart-section">
+      <div class="chart-header">
+        <h2>رسم بياني لتضاعف الترانزستورات (1971 – 2025)</h2>
+        <button class="btn" id="toggleScaleBtn">التبديل إلى المقياس الخطي</button>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="mooreChart" width="980" height="430"></canvas>
+      </div>
+    </section>
+
+    <section class="challenges-grid">
+      <article class="challenge-card">
+        <h3>1. الجدار الحراري (Thermal Wall)</h3>
+        <p>
+          تكديس عشرات المليارات من الترانزستورات في شريحة صغيرة يرفع كثافة الحرارة بدرجة حرجة. وعندما يعجز التبريد الهوائي
+          عن تشتيتها، تظهر ظاهرة «السيليكون المظلم» حيث تُضطر الشريحة لإطفاء أجزاء منها مؤقتاً لتفادي التلف.
+        </p>
+      </article>
+
+      <article class="challenge-card">
+        <h3>2. تيارات التسرب (Leakage Current)</h3>
+        <p>
+          مع تقلص سمك طبقة العزل داخل البوابة إلى بضع ذرات، يتسرب التيار الكهربائي حتى عندما يكون الترانزستور في حالة إيقاف.
+          وهذا يرفع استهلاك الطاقة الساكنة ويبدد جزءاً مهماً من وفورات التصغير.
+        </p>
+      </article>
+
+      <article class="challenge-card">
+        <h3>3. النفق الكمّي (Quantum Tunneling)</h3>
+        <p>
+          عند دقات تصنيع تقل عن 3 نانومتر، تستطيع الإلكترونات اختراق الحواجز العازلة بفعل ميكانيكا الكم، ما يهدد دقة الإشارات
+          المنطقية (0 و1) ويزيد تعقيد وتكلفة التصنيع بشكل هائل.
+        </p>
+      </article>
+    </section>
+
+    <div class="page-nav">
+      <a href="../student1/student1.html" class="btn btn-secondary">&rarr; السابق: الطالب 1</a>
+      <a href="../student3/student3.html" class="btn">التالي: الطالب 3 &larr;</a>
+    </div>
+  </main>
+
+  <footer>الطالب 2 — مشروع قانون مور وطاقة الخوادم</footer>
+
+  <script>
+    const dataset = [
+      { year: 1971, chip: "Intel 4004", count: 2300 },
+      { year: 1978, chip: "Intel 8086", count: 29000 },
+      { year: 1989, chip: "Intel 486", count: 1200000 },
+      { year: 1999, chip: "Pentium III", count: 9500000 },
+      { year: 2006, chip: "Core 2 Duo", count: 291000000 },
+      { year: 2012, chip: "Xeon Ivy Bridge", count: 1400000000 },
+      { year: 2017, chip: "AMD EPYC", count: 19200000000 },
+      { year: 2022, chip: "NVIDIA H100", count: 80000000000 },
+      { year: 2025, chip: "Blackwell", count: 208000000000 }
+    ];
+
+    let isLogScale = true;
+    const canvas = document.getElementById("mooreChart");
+    const ctx = canvas.getContext("2d");
+    const toggleBtn = document.getElementById("toggleScaleBtn");
+
+    function formatShort(num) {
+      if (num >= 1e9) return (num / 1e9).toFixed(1) + "B";
+      if (num >= 1e6) return (num / 1e6).toFixed(1) + "M";
+      if (num >= 1e3) return (num / 1e3).toFixed(1) + "K";
+      return String(num);
+    }
+
+    function renderChart() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const pad = { top: 48, right: 45, bottom: 75, left: 85 };
+      const w = canvas.width - pad.left - pad.right;
+      const h = canvas.height - pad.top - pad.bottom;
+
+      const minVal = isLogScale ? Math.log10(1000) : 0;
+      const maxVal = isLogScale ? Math.log10(350000000000) : 230000000000;
+
+      ctx.strokeStyle = "#fde68a";
+      ctx.lineWidth = 1;
+      ctx.fillStyle = "#78350f";
+      ctx.font = "12px Tahoma";
+
+      for (let i = 0; i <= 5; i++) {
+        const y = pad.top + (h / 5) * i;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(pad.left + w, y);
+        ctx.stroke();
+
+        const ratio = 1 - i / 5;
+        const val = isLogScale ? Math.pow(10, minVal + ratio * (maxVal - minVal)) : ratio * maxVal;
+        ctx.fillText(formatShort(val), 14, y + 4);
+      }
+
+      const points = dataset.map((item, idx) => {
+        const x = pad.left + (idx / (dataset.length - 1)) * w;
+        const v = isLogScale ? Math.log10(item.count) : item.count;
+        const y = pad.top + h - ((v - minVal) / (maxVal - minVal)) * h;
+        return { x, y, ...item };
+      });
+
+      ctx.beginPath();
+      ctx.strokeStyle = "#b91c1c";
+      ctx.lineWidth = 3;
+      points.forEach((p, idx) => {
+        if (idx === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      });
+      ctx.stroke();
+
+      points.forEach((p) => {
+        ctx.beginPath();
+        ctx.fillStyle = "#d97706";
+        ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#1f2937";
+        ctx.font = "bold 12px Tahoma";
+        ctx.fillText(p.year, p.x - 16, pad.top + h + 24);
+
+        ctx.fillStyle = "#6b7280";
+        ctx.font = "10px Tahoma";
+        ctx.fillText(p.chip, p.x - 28, pad.top + h + 44);
+
+        ctx.fillStyle = "#991b1b";
+        ctx.font = "bold 11px Tahoma";
+        ctx.fillText(formatShort(p.count), p.x - 18, p.y - 12);
+      });
+
+      ctx.fillStyle = "#7f1d1d";
+      ctx.font = "bold 14px Tahoma";
+      ctx.fillText(
+        isLogScale ? "نمو عدد الترانزستورات (مقياس لوغاريتمي)" : "نمو عدد الترانزستورات (مقياس خطي)",
+        canvas.width / 2 - 120,
+        26
+      );
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      isLogScale = !isLogScale;
+      toggleBtn.textContent = isLogScale ? "التبديل إلى المقياس الخطي" : "التبديل إلى المقياس اللوغاريتمي";
+      renderChart();
+    });
+
+    renderChart();
+  </script>
+</body>
+</html>

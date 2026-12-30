@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الطالب 3 | نمو الطلب الرقمي واستطلاع الرأي</title>
+  <link rel="stylesheet" href="student3.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="../index.html" class="logo">بين كفاءة المعالجات والطلب المتزايد</a>
+      <nav>
+        <a href="../index.html">الرئيسية</a>
+        <a href="../student1/student1.html">الطالب 1</a>
+        <a href="../student2/student2.html">الطالب 2</a>
+        <a href="student3.html" class="active">الطالب 3</a>
+        <a href="../student4/student4.html">الطالب 4</a>
+        <a href="../student5/student5.html">الطالب 5</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">الطالب 3 — استطلاع رأي إلكتروني</span>
+      <h1>أثر نمو الطلب على الخدمات الرقمية في استهلاك مراكز البيانات</h1>
+      <p>
+        رغم تطور كفاءة المعالجات، فإن التوسع اليومي في البث المرئي عالي الدقة، والتخزين السحابي، وأدوات الذكاء الاصطناعي
+        يرفع الطلب الكلي على كهرباء مراكز البيانات عالمياً (مفارقة جيفونز).
+      </p>
+    </section>
+
+    <section class="survey-box">
+      <h2>استطلاع الرأي حول الاعتماد الفردي اليومي على الخدمات الرقمية</h2>
+      <form id="surveyForm">
+        <div class="form-group">
+          <label for="streaming">1. كم ساعة تقضي يومياً في مشاهدة الفيديوهات والبث المباشر (YouTube / Netflix / TikTok)؟</label>
+          <select id="streaming" required>
+            <option value="0.5">أقل من ساعة يومياً</option>
+            <option value="2">من 1 إلى 3 ساعات</option>
+            <option value="4.5">من 3 إلى 6 ساعات</option>
+            <option value="7">أكثر من 6 ساعات</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="ai">2. ما معدل استخدامك اليومي لأدوات الذكاء الاصطناعي التوليدي؟</label>
+          <select id="ai" required>
+            <option value="2">نادراً (0 – 5 استفسارات)</option>
+            <option value="15">متوسط (6 – 25 استفساراً)</option>
+            <option value="45">مرتفع (26 – 60 استفساراً)</option>
+            <option value="80">كثيف جداً (أكثر من 60 استفساراً)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="cloud">3. ما مدى اعتمادك على التخزين السحابي والاجتماعات المرئية (Google Drive / Zoom / Teams)؟</label>
+          <select id="cloud" required>
+            <option value="1">منخفض (تصفح ومستندات خفيفة)</option>
+            <option value="2.5">متوسط (نسخ احتياطي واجتماعات أسبوعية)</option>
+            <option value="5">مرتفع (عمل أو دراسة سحابية يومية)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="awareness">4. هل كنت تعلم أن استفسار الذكاء الاصطناعي يستهلك طاقة أكبر بنحو 10 أضعاف من البحث التقليدي؟</label>
+          <select id="awareness" required>
+            <option value="yes">نعم، كنت أعلم ذلك</option>
+            <option value="no">لا، هذه معلومة جديدة بالنسبة لي</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn">إرسال الإجابات وحساب بصمتي الرقمية</button>
+      </form>
+
+      <div id="resultBox" class="result-box"></div>
+    </section>
+
+    <section class="stats-box">
+      <h2>ملخص نتائج المشاركين في الاستطلاع</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="value" id="totalParticipants">0</span>
+          <span class="label">إجمالي المشاركين</span>
+        </div>
+        <div class="stat-card">
+          <span class="value" id="avgDailyWh">0 Wh</span>
+          <span class="label">متوسط الاستهلاك اليومي للخوادم/فرد</span>
+        </div>
+        <div class="stat-card">
+          <span class="value" id="awarePercent">0%</span>
+          <span class="label">نسبة الوعي بطاقة الذكاء الاصطناعي</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="resetStatsBtn" class="btn btn-secondary">مسح سجل الاستطلاع المحلي</button>
+      </div>
+    </section>
+
+    <div class="page-nav">
+      <a href="../student2/student2.html" class="btn btn-secondary">&rarr; السابق: الطالب 2</a>
+      <a href="../student4/student4.html" class="btn">التالي: الطالب 4 &larr;</a>
+    </div>
+  </main>
+
+  <footer>الطالب 3 — مشروع قانون مور وطاقة الخوادم</footer>
+
+  <script>
+    const form = document.getElementById("surveyForm");
+    const resultBox = document.getElementById("resultBox");
+    const totalEl = document.getElementById("totalParticipants");
+    const avgEl = document.getElementById("avgDailyWh");
+    const awareEl = document.getElementById("awarePercent");
+    const resetBtn = document.getElementById("resetStatsBtn");
+
+    function renderStats() {
+      const entries = JSON.parse(localStorage.getItem("mooreSurveyData") || "[]");
+      totalEl.textContent = entries.length;
+      if (entries.length === 0) {
+        avgEl.textContent = "0 Wh";
+        awareEl.textContent = "0%";
+        return;
+      }
+      const avg = Math.round(entries.reduce((sum, item) => sum + item.dailyWh, 0) / entries.length);
+      const awareCount = entries.filter((item) => item.awareness === "yes").length;
+      avgEl.textContent = avg + " Wh";
+      awareEl.textContent = Math.round((awareCount / entries.length) * 100) + "%";
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const streaming = parseFloat(document.getElementById("streaming").value);
+      const ai = parseFloat(document.getElementById("ai").value);
+      const cloud = parseFloat(document.getElementById("cloud").value);
+      const awareness = document.getElementById("awareness").value;
+
+      const dailyWh = Math.round(streaming * 75 + ai * 3 + cloud * 40);
+      const yearlyKwh = ((dailyWh * 365) / 1000).toFixed(1);
+
+      let tier = "معتدل";
+      if (dailyWh > 450) tier = "مرتفع";
+      if (dailyWh > 750) tier = "كثيف جداً";
+
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `
+        <h3>نتيجة مشاركتك في الاستطلاع:</h3>
+        <p>تقدير استهلاك الخوادم والشبكات لنشاطك الرقمي: <strong>${dailyWh} واط-ساعة يومياً</strong> (قرابة <strong>${yearlyKwh} كيلوواط-ساعة سنوياً</strong>).</p>
+        <p>تصنيف اعتمادك الرقمي: <strong>${tier}</strong>.</p>
+      `;
+
+      const entries = JSON.parse(localStorage.getItem("mooreSurveyData") || "[]");
+      entries.push({ dailyWh, awareness });
+      localStorage.setItem("mooreSurveyData", JSON.stringify(entries));
+      renderStats();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      localStorage.removeItem("mooreSurveyData");
+      resultBox.style.display = "none";
+      renderStats();
+    });
+
+    renderStats();
+  </script>
+</body>
+</html>
